@@ -1,0 +1,11 @@
+
+---
+- name: Install wildfly
+  hosts: host-ip
+
+  tasks:
+   - name: Install Java 1.8 and some basic dependencies
+     yum: name={{item}} state=present
+     with_items:
+      - unzip
+      - java-1.8.0-openjdk
